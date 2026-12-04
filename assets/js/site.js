@@ -11,6 +11,23 @@
     });
   }
 
+  // light / dark toggle: follows the system until you pick one, then remembers it
+  var tt = document.querySelector('.theme-toggle'), root = document.documentElement;
+  function theme() { return root.getAttribute('data-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+  function syncTheme() {
+    var cur = theme();
+    if (tt) tt.setAttribute('aria-label', cur === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', cur === 'dark' ? '#0b0f14' : '#f7f9fb');
+  }
+  if (tt) tt.addEventListener('click', function () {
+    var next = theme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncTheme(); window.dispatchEvent(new Event('themechange'));
+  });
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { syncTheme(); window.dispatchEvent(new Event('themechange')); });
+  syncTheme();
+
   // project tag filter
   var f = document.querySelector('[data-filters]');
   if (f) f.addEventListener('click', function (e) {

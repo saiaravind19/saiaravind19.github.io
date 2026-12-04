@@ -552,5 +552,5 @@
   }
   document.querySelectorAll('.scene[data-scene]').forEach(mount);
   window.addEventListener('resize', function () { mounted.forEach(function (m) { m.wake(); m.paint(); }); });
-  if (window.matchMedia) matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { readColors(); mounted.forEach(function (m) { m.paint(); }); });
+  window.addEventListener('themechange', function () { readColors(); mounted.forEach(function (m) { m.paint(); }); });
 })();

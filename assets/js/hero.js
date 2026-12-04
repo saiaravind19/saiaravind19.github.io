@@ -23,7 +23,7 @@
           a: [col('--accent', '#3fe0b0'), col('--accent2', '#5aa9ff'), col('--warn', '#ffb454'), '#c792ea', '#ff7b8a'] };
   }
   colors();
-  if (window.matchMedia) matchMedia('(prefers-color-scheme: light)').addEventListener('change', colors);
+  window.addEventListener('themechange', function () { colors(); if (reduce) draw(); });
 
   var walls = [[150, 90, 60, 60], [270, 180, 30, 90], [90, 210, 60, 30], [360, 60, 30, 90]];
   var R = 6, SENSE = 54, VMAX = 52;
