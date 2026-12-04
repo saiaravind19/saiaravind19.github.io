@@ -42,8 +42,6 @@ h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.08}
 .section-head h2,.two-col h2,.cta-card h2{position:relative;padding-bottom:10px}
 .section-head h2::after,.two-col h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:2px;background:var(--accent)}
 
-/* red-pen markup on the key words of the headline */
-.hl{background:none;text-decoration:underline wavy var(--accent);text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-skip-ink:none}
 
 /* drafted panels: square corners with corner marks that turn red on hover */
 .card,.mission,.cta-card,.proof-item,.trust{

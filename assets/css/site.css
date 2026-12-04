@@ -87,7 +87,6 @@ a.chip:hover,button.chip:hover{border-color:var(--accent);color:var(--accent)}
 .star{font-size:.95em;line-height:1}
 .scholar-badge{display:inline-flex;align-items:center;gap:6px;font:600 .8rem var(--mono);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 50%,var(--line));background:color-mix(in srgb,var(--warn) 11%,transparent);padding:4px 10px;border-radius:999px;text-decoration:none;margin-top:6px}
 .scholar-badge:hover{color:var(--warn);border-color:var(--warn)}
-.hl{background:linear-gradient(transparent 80%,color-mix(in srgb,var(--accent) 45%,transparent) 0);padding:0 .02em}
 .hero-art{margin:0}
 .hero-art figcaption{font:.78rem var(--mono);color:var(--muted);margin-top:10px;text-align:center}
 .sim{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);cursor:crosshair}
