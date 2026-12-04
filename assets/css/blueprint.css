@@ -46,7 +46,7 @@ h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.08}
 .hl{background:none;text-decoration:underline wavy var(--accent);text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-skip-ink:none}
 
 /* drafted panels: square corners with corner marks that turn red on hover */
-.card,.mission,.layer,.cta-card,.proof-item,.trust{
+.card,.mission,.cta-card,.proof-item,.trust{
   --c:color-mix(in srgb,var(--accent2) 75%,transparent);
   background:
     linear-gradient(var(--c),var(--c)) top left/14px 1.5px,linear-gradient(var(--c),var(--c)) top left/1.5px 14px,
@@ -58,7 +58,7 @@ h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.08}
   border-radius:var(--radius);
   transition:border-color .2s;
 }
-.card:hover,.mission:hover,.layer:hover,.cta-card:hover,.proof-item:hover{--c:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.card:hover,.mission:hover,.cta-card:hover,.proof-item:hover{--c:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .card:hover{transform:none}
 .mission{border-radius:var(--radius)}
 .mission::before{display:none}
@@ -78,7 +78,7 @@ h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.08}
 .nav a[aria-current]:not(.btn){box-shadow:0 2px 0 var(--accent)}
 
 /* small parts: square-cornered, technical lettering */
-.status,.chip,.tags li,.badge,.scholar-badge,.theme-toggle,.hud,.layer-id{border-radius:2px}
+.status,.chip,.tags li,.badge,.scholar-badge,.theme-toggle,.hud{border-radius:2px}
 .chip.is-on{color:var(--bg)}
 .eyebrow{color:var(--accent);font-family:var(--mono)}
 .status{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,var(--line));background:color-mix(in srgb,var(--accent2) 9%,transparent)}

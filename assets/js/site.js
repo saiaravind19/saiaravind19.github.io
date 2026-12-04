@@ -131,7 +131,7 @@
       dv.firstChild.textContent = (r.height * MM).toFixed(1);
       dh.classList.add('on'); dv.classList.add('on');
     }
-    document.querySelectorAll('.mission, .card, .layer, .cta-card, .proof').forEach(function (el) {
+    document.querySelectorAll('.mission, .card, .stack, .cta-card, .proof').forEach(function (el) {
       el.addEventListener('mouseenter', function () { measure(el); });
       el.addEventListener('mouseleave', function () { dh.classList.remove('on'); dv.classList.remove('on'); });
     });

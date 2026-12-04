@@ -118,10 +118,9 @@ body_class: home
     <h2>Technical skills</h2>
   </div>
   <div class="stack">
-    {% assign layers = site.data.skills | reverse %}
+    {% assign layers = site.data.skills %}
     {% for g in layers %}
-    <div class="layer" style="--i:{{ forloop.index0 }};--n:{{ layers.size }}">
-      <span class="layer-id">L{{ forloop.rindex0 }}</span>
+    <div class="layer">
       <h3 class="layer-name">{{ g.group }}</h3>
       <ul class="tags">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
     </div>
