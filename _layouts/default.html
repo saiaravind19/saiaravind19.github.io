@@ -9,7 +9,7 @@
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ page_desc | strip_html | escape }}">
   <meta name="author" content="{{ site.title }}">
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#0c2a4a">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ page_desc | strip_html | escape }}">
@@ -18,9 +18,10 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blueprint.css' | relative_url }}">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"{{ site.data.profile.name }}","url":"{{ site.url }}","email":"{{ site.data.profile.email }}","jobTitle":"{{ site.tagline }}","alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Maryland, College Park"},{"@type":"CollegeOrUniversity","name":"Manipal Institute of Technology"}],"sameAs":["https://github.com/{{ site.data.profile.github }}","{{ site.data.profile.linkedin }}"]}
   </script>

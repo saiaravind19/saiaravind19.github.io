@@ -9,7 +9,7 @@
 (function () {
   var W = 480, H = 300, TAU = Math.PI * 2;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+  var MONO = '"IBM Plex Mono", "JetBrains Mono", ui-monospace, Menlo, monospace';
   var C = {}, mounted = [];
 
   function readColors() {
@@ -17,8 +17,8 @@
     function v(n, d) { return (cs.getPropertyValue(n) || '').trim() || d; }
     C = { card: v('--card', '#121a23'), line: v('--line', '#1f2a36'), bg: v('--bg', '#0b0f14'), bg2: v('--bg2', '#10161d'),
           muted: v('--muted', '#8b9aab'), text: v('--text', '#e6edf3'), a: v('--accent', '#3fe0b0'), b: v('--accent2', '#5aa9ff'),
-          w: v('--warn', '#ffb454'), red: '#ff6b7d', pur: '#c792ea', sky: '#7fd1ff', box: '#c9a06a' };
-    C.pal = [C.a, C.b, C.w, C.pur, C.red, C.sky];
+          w: v('--warn', '#ffb454'), red: '#ff6b7d', pur: '#c792ea', sky: '#7fd1ff', grn: '#5fd39a', box: '#c9a06a' };
+    C.pal = [C.a, C.b, C.w, C.pur, C.grn, C.text]; // distinct robot colours that read on both blueprint and paper
   }
   readColors();
 

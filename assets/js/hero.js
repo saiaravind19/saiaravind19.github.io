@@ -20,7 +20,7 @@
     css = getComputedStyle(document.documentElement);
     C = { card: col('--card', '#121a23'), line: col('--line', '#1f2a36'), bg2: col('--bg2', '#10161d'),
           muted: col('--muted', '#8b9aab'), text: col('--text', '#e6edf3'),
-          a: [col('--accent', '#3fe0b0'), col('--accent2', '#5aa9ff'), col('--warn', '#ffb454'), '#c792ea', '#ff7b8a'] };
+          a: [col('--accent', '#3fe0b0'), col('--accent2', '#5aa9ff'), col('--warn', '#ffb454'), '#c792ea', '#5fd39a'] };
   }
   colors();
   window.addEventListener('themechange', function () { colors(); if (reduce) draw(); });

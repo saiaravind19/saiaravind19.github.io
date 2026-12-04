@@ -1,0 +1,115 @@
+/* Blueprint theme, layered over site.css.
+   Dark  = a blueprint sheet: deep blue paper, white line-work, red markup for highlights.
+   Light = drafting paper: white sheet, blue pencil lines, the same red markup.
+   Panels get drafting corner marks instead of rounded cards; the page sits on a drawing grid.
+   Delete the <link> to this file in _layouts/default.html to return to the previous look. */
+:root{
+  --bg:#0c2a4a; --bg2:#0a2440; --card:#0f3157; --line:#36618b;
+  --text:#eef5fc; --muted:#a9c0d8; --accent:#ff6f5b; --accent2:#9fdcff; --warn:#ffd36b;
+  --grid-minor:rgba(255,255,255,.045); --grid-major:rgba(255,255,255,.085);
+  --radius:3px;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:"Chakra Petch","IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f8fafc; --bg2:#eef3f8; --card:#ffffff; --line:#b9cbe0;
+  --text:#0d2340; --muted:#4d6683; --accent:#c73a22; --accent2:#1d5fb0; --warn:#9a5c00;
+  --grid-minor:rgba(29,95,176,.055); --grid-major:rgba(29,95,176,.11); color-scheme:light;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#f8fafc; --bg2:#eef3f8; --card:#ffffff; --line:#b9cbe0;
+    --text:#0d2340; --muted:#4d6683; --accent:#c73a22; --accent2:#1d5fb0; --warn:#9a5c00;
+    --grid-minor:rgba(29,95,176,.055); --grid-major:rgba(29,95,176,.11); color-scheme:light;
+  }
+}
+
+/* the sheet: a fine drawing grid under everything */
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px;
+  background-attachment:fixed;
+}
+@media (max-width:800px){body{background-attachment:scroll}}
+
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.005em}
+h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.08}
+.section-head h2,.two-col h2,.cta-card h2{position:relative;padding-bottom:10px}
+.section-head h2::after,.two-col h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:2px;background:var(--accent)}
+
+/* red-pen markup on the key words of the headline */
+.hl{background:none;text-decoration:underline wavy var(--accent);text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-skip-ink:none}
+
+/* drafted panels: square corners with corner marks that turn red on hover */
+.card,.mission,.layer,.cta-card,.proof-item,.trust{
+  --c:color-mix(in srgb,var(--accent2) 75%,transparent);
+  background:
+    linear-gradient(var(--c),var(--c)) top left/14px 1.5px,linear-gradient(var(--c),var(--c)) top left/1.5px 14px,
+    linear-gradient(var(--c),var(--c)) top right/14px 1.5px,linear-gradient(var(--c),var(--c)) top right/1.5px 14px,
+    linear-gradient(var(--c),var(--c)) bottom left/14px 1.5px,linear-gradient(var(--c),var(--c)) bottom left/1.5px 14px,
+    linear-gradient(var(--c),var(--c)) bottom right/14px 1.5px,linear-gradient(var(--c),var(--c)) bottom right/1.5px 14px,
+    color-mix(in srgb,var(--card) 90%,transparent);
+  background-repeat:no-repeat;
+  border-radius:var(--radius);
+  transition:border-color .2s;
+}
+.card:hover,.mission:hover,.layer:hover,.cta-card:hover,.proof-item:hover{--c:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.card:hover{transform:none}
+.mission{border-radius:var(--radius)}
+.mission::before{display:none}
+.cta-card{border-radius:var(--radius)}
+.proof{border-radius:var(--radius)}
+.proof-item::after{background:linear-gradient(90deg,var(--accent),transparent)}
+.cover,.card-link{border-radius:var(--radius) var(--radius) 0 0}
+.scene,.sim,.video,.footage .video{border-radius:var(--radius)}
+
+/* buttons look like stamped labels */
+.btn{background:var(--text);color:var(--bg);border-color:var(--text);border-radius:var(--radius);font:600 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:12px 18px}
+.btn:hover{color:var(--bg);background:var(--accent);border-color:var(--accent);box-shadow:none;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+.nav a.btn,.nav a.btn:hover{color:var(--bg)}
+.nav a.btn:hover{background:var(--accent)}
+.nav a[aria-current]:not(.btn){box-shadow:0 2px 0 var(--accent)}
+
+/* small parts: square-cornered, technical lettering */
+.status,.chip,.tags li,.badge,.scholar-badge,.theme-toggle,.hud,.layer-id{border-radius:2px}
+.chip.is-on{color:var(--bg)}
+.eyebrow{color:var(--accent);font-family:var(--mono)}
+.status{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,var(--line));background:color-mix(in srgb,var(--accent2) 9%,transparent)}
+.dot,.led{background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+.brand-mark{border-radius:2px}.brand-mark::after{border-radius:0}
+.play-icon::after{border-left-color:var(--bg)}
+.route-bot{border-radius:1px}
+.awards li.aw-hl{border-radius:var(--radius)}
+
+/* CAD cursor: a pick box with live sheet coordinates, desktop only */
+.cad{position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .2s}
+.cad.on{opacity:1}
+.cad i{position:absolute;background:var(--accent)}
+.cad .h1,.cad .h2{height:1px;width:18px;top:0}
+.cad .h1{left:-26px}.cad .h2{left:8px}
+.cad .v1,.cad .v2{width:1px;height:18px;left:0}
+.cad .v1{top:-26px}.cad .v2{top:8px}
+.cad b{position:absolute;left:-6px;top:-6px;width:13px;height:13px;border:1px solid var(--accent)}
+.cad span{position:absolute;left:16px;top:14px;white-space:nowrap;font:500 .68rem var(--mono);color:var(--accent);background:color-mix(in srgb,var(--bg) 82%,transparent);padding:2px 6px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+
+/* dimension lines that measure whatever panel you hover */
+.dim{position:absolute;z-index:40;pointer-events:none;opacity:0;transition:opacity .18s;color:var(--accent);font:500 .68rem var(--mono)}
+.dim.on{opacity:1}
+.dim-h{height:12px;border-left:1px solid currentColor;border-right:1px solid currentColor}
+.dim-h::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid currentColor}
+.dim-h span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 6px}
+.dim-v{width:12px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.dim-v::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid currentColor}
+.dim-v span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);background:var(--bg);padding:0 6px;white-space:nowrap}
+@media (pointer:coarse){.cad,.dim{display:none}}
+
+/* hero: a cool blue light from the top corner instead of the old warm glow */
+.hero{background:radial-gradient(900px 420px at 85% -10%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent 60%)}
+a.btn[href^="mailto:"]{text-transform:none;letter-spacing:.02em}

@@ -17,7 +17,7 @@
   function syncTheme() {
     var cur = theme();
     if (tt) tt.setAttribute('aria-label', cur === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', cur === 'dark' ? '#0b0f14' : '#f7f9fb');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', cur === 'dark' ? '#0c2a4a' : '#f8fafc');
   }
   if (tt) tt.addEventListener('click', function () {
     var next = theme() === 'dark' ? 'light' : 'dark';
@@ -93,6 +93,48 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     links.forEach(function (a) { var s = a.hash && document.getElementById(a.hash.slice(1)); if (s) io.observe(s); });
+  }
+
+  // CAD cursor and hover dimensions (mouse/trackpad only)
+  if (window.matchMedia && matchMedia('(pointer:fine)').matches) {
+    var MM = 25.4 / 96; // CSS px to mm
+    var cad = document.createElement('div'); cad.className = 'cad'; cad.setAttribute('aria-hidden', 'true');
+    cad.innerHTML = '<i class="h1"></i><i class="h2"></i><i class="v1"></i><i class="v2"></i><b></b><span></span>';
+    document.body.appendChild(cad);
+    var cadTxt = cad.querySelector('span'), pend = null;
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      pend = e;
+      if (cadTxt._raf) return;
+      cadTxt._raf = requestAnimationFrame(function () {
+        cadTxt._raf = 0; var ev = pend;
+        cad.style.transform = 'translate(' + ev.clientX + 'px,' + ev.clientY + 'px)';
+        cadTxt.textContent = 'X ' + (ev.pageX * MM).toFixed(1) + '  Y ' + (ev.pageY * MM).toFixed(1) + ' mm';
+        cad.classList.add('on');
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { cad.classList.remove('on'); });
+    document.documentElement.addEventListener('mouseleave', function () { cad.classList.remove('on'); });
+
+    var dh = document.createElement('div'), dv = document.createElement('div');
+    dh.className = 'dim dim-h'; dv.className = 'dim dim-v';
+    dh.innerHTML = '<span></span>'; dv.innerHTML = '<span></span>';
+    dh.setAttribute('aria-hidden', 'true'); dv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dh); document.body.appendChild(dv);
+    function measure(el) {
+      var r = el.getBoundingClientRect(), x = r.left + scrollX, y = r.top + scrollY;
+      dh.style.left = x + 'px'; dh.style.top = (y - 18) + 'px'; dh.style.width = r.width + 'px';
+      dh.firstChild.textContent = (r.width * MM).toFixed(1);
+      var room = innerWidth - r.right > 30;
+      dv.style.display = room ? '' : 'none';
+      dv.style.left = (r.right + scrollX + 8) + 'px'; dv.style.top = y + 'px'; dv.style.height = r.height + 'px';
+      dv.firstChild.textContent = (r.height * MM).toFixed(1);
+      dh.classList.add('on'); dv.classList.add('on');
+    }
+    document.querySelectorAll('.mission, .card, .layer, .cta-card, .proof').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { measure(el); });
+      el.addEventListener('mouseleave', function () { dh.classList.remove('on'); dv.classList.remove('on'); });
+    });
   }
 
   // image lightbox
