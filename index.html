@@ -26,7 +26,6 @@ body_class: home
     </div>
     <figure class="hero-art" aria-label="Animated diagram: robots planning collision-free paths across a grid">
       {% include hero-art.html %}
-      <figcaption>Live demo: move your cursor over it. Each robot senses it and replans, with no central planner.</figcaption>
     </figure>
   </div>
   <div class="wrap">
@@ -61,7 +60,6 @@ body_class: home
         <span class="hud hud-tl">{{ job.scene_title }}</span>
         {% unless job.scene == 'swarm' %}<span class="hud hud-tr">{% case job.scene %}{% when 'auction' %}tasks done{% when 'sorting' %}parcels sorted{% endcase %} <b data-stat>0</b></span>{% endunless %}
       </div>
-      <p class="scene-hint">{{ job.scene_hint }}</p>
       {% endif %}
       {% if job.youtube or job.drive %}
       <div class="footage">
