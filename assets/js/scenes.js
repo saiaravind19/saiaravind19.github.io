@@ -3,7 +3,6 @@
                            Telemetry flows peer to peer, the way a Zenoh pub-sub mesh does.
      swarm    (NewSpace)   fixed-wings and multicopters share airspace and avoid each other with
                            sampling-based Reciprocal Velocity Obstacles; your cursor is an intruder.
-                           The counter shows conflicts resolved: close calls that ended without contact.
      sorting  (Unbox)      AMRs run a pick / drop / charge state machine on a chute grid, with a
                            predictive battery check before every new job.
    Each scene only runs while it is on screen, and draws one still frame under reduced motion. */
@@ -161,7 +160,7 @@
 
   // ---------- scene: heterogeneous swarm with RVO ----------
   function swarm(api) {
-    var agents = [], intr = null, last = null, contours = null, resolved = 0, conflict = {};
+    var agents = [], intr = null, last = null, contours = null;
     var orbits = [{ cx: 150, cy: 115, r: 72, dir: 1 }, { cx: 330, cy: 185, r: 78, dir: -1 }, { cx: 240, cy: 150, r: 118, dir: 1 }];
     orbits.forEach(function (o, i) {
       var a = rnd(0, TAU);
@@ -253,12 +252,6 @@
         a.x = clamp(a.x + a.vx * dt, 4, W - 4); a.y = clamp(a.y + a.vy * dt, 4, H - 4);
         a.trail.push(a.x, a.y); if (a.trail.length > (a.fw ? 70 : 30)) a.trail.splice(0, 2);
       });
-      for (var i = 0; i < agents.length; i++) for (var j = i + 1; j < agents.length; j++) { // count close calls that end safely
-        var a = agents[i], b = agents[j], k = i + '-' + j;
-        var near = Math.hypot(a.x - b.x, a.y - b.y) < 110 && ttc(b.x - a.x, b.y - a.y, a.vx - b.vx, a.vy - b.vy, a.r + b.r + 14) < 1.2;
-        if (conflict[k] && !near) api.stat(++resolved);
-        conflict[k] = near;
-      }
       if (intr) { intr.vx *= Math.pow(.02, dt); intr.vy *= Math.pow(.02, dt); }
     }
     function draw(ctx) {

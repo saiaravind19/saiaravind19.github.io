@@ -22,7 +22,7 @@
   when: Aug 2023 – Oct 2025
   drive: [1EN-rYjKaCCxxzvn6cz1VT-sa5WkCVU4H]
   scene: swarm
-  scene_title: Heterogeneous swarm, RVO avoidance
+  scene_title: Heterogeneous swarm
   scene_hint: Move your cursor in. It's an intruder aircraft. Fixed-wings can't stop, so they bank around it; multicopters can slow down.
   tags: [RVO, State machines, LCM, WiFi mesh, Gazebo, JSBSim]
   points:

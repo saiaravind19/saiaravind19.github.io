@@ -59,7 +59,7 @@ body_class: home
       <div class="scene" data-scene="{{ job.scene }}">
         <canvas role="img" aria-label="Interactive simulation: {{ job.scene_title | escape }}"></canvas>
         <span class="hud hud-tl">{{ job.scene_title }}</span>
-        <span class="hud hud-tr">{% case job.scene %}{% when 'auction' %}tasks done{% when 'swarm' %}conflicts resolved{% when 'sorting' %}parcels sorted{% endcase %} <b data-stat>0</b></span>
+        {% unless job.scene == 'swarm' %}<span class="hud hud-tr">{% case job.scene %}{% when 'auction' %}tasks done{% when 'sorting' %}parcels sorted{% endcase %} <b data-stat>0</b></span>{% endunless %}
       </div>
       <p class="scene-hint">{{ job.scene_hint }}</p>
       {% endif %}
