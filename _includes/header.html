@@ -14,4 +14,5 @@
       <a class="btn btn-sm" href="{{ site.data.profile.resume | relative_url }}">Resume&nbsp;PDF</a>
     </nav>
   </div>
+  {% if page.url == "/" %}<div class="route" aria-hidden="true"><div class="wrap route-track"><span class="route-done"></span><span class="route-bot"></span></div></div>{% endif %}
 </header>

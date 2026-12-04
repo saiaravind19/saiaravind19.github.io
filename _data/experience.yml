@@ -1,7 +1,15 @@
+# Each job renders on the home page as a "deployment" card.
+# scene: which live simulation sits next to it (auction | swarm | sorting; leave out for none).
+# scene_title / scene_hint: the label and the one-line instruction shown on that simulation.
+# youtube / drive: real footage, shown as extra tabs beside the simulation.
 - org: LexxPluss
   role: Software Engineer, Distributed Systems
   place: Tokyo, Japan
   when: Oct 2025 – Aug 2026
+  scene: auction
+  scene_title: Auction-based task allocation
+  scene_hint: Click the floor to post a task. Every robot bids its cost; the lowest bid wins. No central manager.
+  tags: [Distributed systems, Auction allocation, Zenoh, Pub-sub telemetry]
   points:
     - Designed an auction-based task allocation algorithm where robots bid for tasks, removing the central-manager bottleneck and single point of failure.
     - Built a Zenoh pub-sub layer streaming real-time telemetry across the fleet, enabling low-latency decentralized decision-making.
@@ -10,6 +18,10 @@
   place: Bangalore, India
   when: Aug 2023 – Oct 2025
   drive: [1EN-rYjKaCCxxzvn6cz1VT-sa5WkCVU4H]
+  scene: swarm
+  scene_title: Heterogeneous swarm, RVO avoidance
+  scene_hint: Move your cursor in. It's an intruder aircraft. Fixed-wings can't stop, so they bank around it; multicopters can slow down.
+  tags: [RVO, State machines, LCM, WiFi mesh, Gazebo, JSBSim]
   points:
     - Implemented Reciprocal Velocity Obstacles (RVO) collision avoidance and state-machine behavior for a heterogeneous fleet of fixed-wing aircraft and multicopters.
     - Cut inter-drone bandwidth by 60% with LCM communication over a WiFi mesh.
@@ -22,6 +34,10 @@
   when: Jun 2022 – Jul 2023
   drive: [1y3Pmgf1Q8zZcuK7GTYME05TCl05KyVPb]
   youtube: [nTOww2MV784]
+  scene: sorting
+  scene_title: AMR sorting floor
+  scene_hint: Click a robot to drain its battery. The scheduler sends it to charge before it takes another job.
+  tags: [ROS2, State machines, Battery scheduling, Fleet comms, OTA updates]
   points:
     - Designed a state-machine task allocation algorithm and a predictive battery scheduler for a sorting-robot fleet, improving uptime.
     - Built ROS2 fleet-manager-to-robot communication with static peer discovery, removing dynamic broadcast traffic at scale.

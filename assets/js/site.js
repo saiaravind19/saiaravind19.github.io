@@ -1,10 +1,15 @@
 (function () {
   // mobile nav
   var t = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
-  if (t && n) t.addEventListener('click', function () {
-    var open = n.classList.toggle('open');
-    t.setAttribute('aria-expanded', open);
-  });
+  if (t && n) {
+    t.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      t.setAttribute('aria-expanded', open);
+    });
+    n.addEventListener('click', function (e) { // close after jumping to a section
+      if (e.target.closest('a') && n.classList.contains('open')) { n.classList.remove('open'); t.setAttribute('aria-expanded', false); }
+    });
+  }
 
   // project tag filter
   var f = document.querySelector('[data-filters]');
@@ -19,16 +24,59 @@
   });
 
   // click-to-load video embeds (YouTube / Google Drive): nothing third-party loads until played
-  document.querySelectorAll('.video[data-embed]').forEach(function (v) {
-    var btn = v.querySelector('.video-play'); if (!btn) return;
-    btn.addEventListener('click', function () {
-      var i = document.createElement('iframe');
-      i.src = v.dataset.embed;
-      i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      i.allowFullscreen = true; i.title = 'Demo video';
-      v.replaceChild(i, btn);
-    });
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.video-play'); if (!btn) return;
+    var v = btn.closest('.video[data-embed]'); if (!v) return;
+    var i = document.createElement('iframe');
+    i.src = v.dataset.embed;
+    i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    i.allowFullscreen = true; i.title = 'Demo video';
+    v.replaceChild(i, btn);
   });
+
+  // home: a robot that drives along the page as you scroll, with a waypoint per section
+  var route = document.querySelector('.route-track');
+  var stops = [].slice.call(document.querySelectorAll('[data-waypoint]'));
+  if (route && stops.length) {
+    var done = route.querySelector('.route-done'), bot = route.querySelector('.route-bot'), dots = [];
+    stops.forEach(function (s) {
+      var d = document.createElement('span'); d.className = 'wp'; d.title = s.dataset.waypoint;
+      d.addEventListener('click', function () { s.scrollIntoView({ behavior: 'smooth' }); });
+      route.appendChild(d); dots.push(d);
+    });
+    var marks = [];
+    function layout() {
+      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      marks = stops.map(function (s, i) {
+        var p = Math.min(1, Math.max(0, (s.getBoundingClientRect().top + scrollY - 100) / max));
+        dots[i].style.left = (p * 100) + '%'; return p;
+      });
+      update();
+    }
+    function update() {
+      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / max));
+      done.style.width = (p * 100) + '%'; bot.style.left = (p * 100) + '%';
+      dots.forEach(function (d, i) { d.classList.toggle('hit', marks[i] <= p + .002); });
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', layout);
+    addEventListener('load', layout);
+    layout();
+  }
+
+  // home: highlight the nav item for the section in view
+  var links = n ? [].slice.call(n.querySelectorAll('a[href*="#"]')) : [];
+  if (document.body.classList.contains('home') && links.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.hash === '#' + en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(function (a) { var s = a.hash && document.getElementById(a.hash.slice(1)); if (s) io.observe(s); });
+  }
 
   // image lightbox
   document.addEventListener('click', function (e) {

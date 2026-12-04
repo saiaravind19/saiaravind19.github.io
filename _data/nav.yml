@@ -1,5 +1,7 @@
-- { title: Projects, url: /projects/ }
-- { title: Experience, url: /experience/ }
+# Everything lives on the home page; these jump to its sections. Notes is its own page.
+- { title: Experience, url: /#experience }
+- { title: Projects, url: /#projects }
+- { title: Skills, url: /#skills }
+- { title: Education, url: /#education }
 - { title: Notes, url: /notes/ }
-- { title: Resume, url: /resume/ }
-- { title: Contact, url: /contact/ }
+- { title: Contact, url: /#contact }

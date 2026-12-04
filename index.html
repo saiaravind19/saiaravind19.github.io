@@ -3,11 +3,11 @@ layout: default
 title: Home
 body_class: home
 ---
-<section class="hero">
+<section class="hero" id="top" data-waypoint="Start">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="status"><span class="dot" aria-hidden="true"></span>{{ site.data.profile.status }}</p>
-      <h1>Multi-robot systems that sense, decide and coordinate.</h1>
+      <h1>Multi-robot systems that <span class="hl">sense</span>, <span class="hl">decide</span> and <span class="hl">coordinate</span>.</h1>
       <p class="lede">
         I'm {{ site.data.profile.name }}, a robotics software engineer with four years of experience building multi-robot
         systems: decentralized fleet coordination, drone swarms and simulation. I'm now doing an M.Eng. in Robotics at the
@@ -18,121 +18,184 @@ body_class: home
         <a class="btn" href="{{ site.data.profile.resume | relative_url }}">Download resume</a>
         <a class="btn btn-ghost" href="mailto:{{ site.data.profile.email }}">Email me</a>
         <a class="btn btn-ghost" href="{{ site.data.profile.linkedin }}">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/{{ site.data.profile.github }}">GitHub ↗</a>
       </div>
     </div>
-    <figure class="hero-art" aria-label="Animated diagram: three robots planning collision-free paths across a grid">
+    <figure class="hero-art" aria-label="Animated diagram: robots planning collision-free paths across a grid">
       {% include hero-art.html %}
       <figcaption>Live demo: move your cursor over it. Each robot senses it and replans, with no central planner.</figcaption>
     </figure>
   </div>
+  <div class="wrap">
+    <div class="telemetry" aria-label="Headline numbers">
+      <p class="telemetry-head"><span class="led" aria-hidden="true"></span>fleet telemetry</p>
+      <dl class="proof">
+        {% for s in site.data.proof %}
+        <div class="proof-item">
+          <dt class="proof-label">{{ s.label }}</dt>
+          <dd class="proof-value">{{ s.value }}</dd>
+          <dd class="proof-detail">{{ s.detail }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </div>
 </section>
 
-<section class="wrap section skills-sec" id="skills">
-  <div class="section-head"><p class="eyebrow">What I work with</p><h2>Technical Skills</h2></div>
-  <div class="skills">
-    {% for g in site.data.skills %}
-    <div class="skill-group">
-      <h3>{{ g.group }}</h3>
+<section class="wrap section" id="experience" data-waypoint="Experience">
+  <div class="section-head">
+    <p class="eyebrow"><span class="topic">/experience</span> · warehouse fleets &amp; aerial swarms</p>
+    <h2>Experience</h2>
+    <p class="muted">Each role comes with a small live simulation of the problem I worked on, next to real demo footage where I have it. The simulations are interactive.</p>
+  </div>
+
+  {% for job in site.data.experience %}
+  <article class="mission{% cycle '', ' flip' %}" id="exp-{{ job.org | slugify }}">
+    <div class="mission-media">
+      {% if job.scene %}
+      <div class="scene" data-scene="{{ job.scene }}">
+        <canvas role="img" aria-label="Interactive simulation: {{ job.scene_title | escape }}"></canvas>
+        <span class="hud hud-tl">{{ job.scene_title }}</span>
+        <span class="hud hud-tr">{% case job.scene %}{% when 'auction' %}tasks done{% when 'swarm' %}payload drops{% when 'sorting' %}parcels sorted{% endcase %} <b data-stat>0</b></span>
+      </div>
+      <p class="scene-hint">{{ job.scene_hint }}</p>
+      {% endif %}
+      {% if job.youtube or job.drive %}
+      <div class="footage">
+        <p class="footage-head"><span class="led" aria-hidden="true"></span>Real demo footage</p>
+        <div class="footage-grid">
+          {% for v in job.youtube %}
+          {%- assign yt_src = "https://www.youtube-nocookie.com/embed/" | append: v | append: "?autoplay=1&rel=0" -%}
+          {%- assign yt_thumb = "https://i.ytimg.com/vi/" | append: v | append: "/hqdefault.jpg" -%}
+          {% include video.html src=yt_src thumb=yt_thumb title=job.org %}
+          {% endfor %}
+          {% for d in job.drive %}
+          {%- assign dr_src = "https://drive.google.com/file/d/" | append: d | append: "/preview" -%}
+          {%- assign dr_thumb = "https://drive.google.com/thumbnail?id=" | append: d | append: "&sz=w800" -%}
+          {% include video.html src=dr_src thumb=dr_thumb title=job.org %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="mission-body">
+      <p class="mission-meta"><span class="led" aria-hidden="true"></span>{{ job.when }} · {{ job.place }}</p>
+      <h3>{{ job.role }}</h3>
+      <p class="mission-org">{{ job.org }}</p>
+      <ul class="points">{% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      {% if job.tags %}<ul class="tags">{% for t in job.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+
+  <div class="earlier">
+    <h3 class="sub-head">Earlier: internships</h3>
+    <div class="earlier-grid">
+      {% for e in site.data.earlier %}
+      <article class="card mini">
+        {%- assign vsrc = "" -%}
+        {%- if e.youtube -%}{%- assign v0 = e.youtube | first -%}{%- assign vsrc = "https://www.youtube-nocookie.com/embed/" | append: v0 | append: "?autoplay=1&rel=0" -%}{%- assign vthumb = "https://i.ytimg.com/vi/" | append: v0 | append: "/hqdefault.jpg" -%}
+        {%- elsif e.drive -%}{%- assign v0 = e.drive | first -%}{%- assign vsrc = "https://drive.google.com/file/d/" | append: v0 | append: "/preview" -%}{%- assign vthumb = "https://drive.google.com/thumbnail?id=" | append: v0 | append: "&sz=w800" -%}
+        {%- endif -%}
+        {%- if vsrc != "" -%}<div class="cover cover-video">{%- include video.html src=vsrc thumb=vthumb title=e.org -%}</div>{%- endif -%}
+        <p class="kicker">{{ e.when }}</p>
+        <h4>{{ e.role }} <span class="at">· {{ e.org }}</span></h4>
+        <p>{{ e.text }}</p>
+        {% if e.drive and e.drive.size > 1 %}<div class="card-actions">{% for d in e.drive offset:1 %}<a class="chip" href="https://drive.google.com/file/d/{{ d }}/view" target="_blank" rel="noopener">Clip {{ forloop.index | plus: 1 }} ↗</a>{% endfor %}</div>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="skills" data-waypoint="Skills">
+  <div class="section-head">
+    <p class="eyebrow"><span class="topic">/stack</span> · what I build with</p>
+    <h2>Technical skills</h2>
+  </div>
+  <div class="stack">
+    {% assign layers = site.data.skills | reverse %}
+    {% for g in layers %}
+    <div class="layer" style="--i:{{ forloop.index0 }};--n:{{ layers.size }}">
+      <span class="layer-id">L{{ forloop.rindex0 }}</span>
+      <h3 class="layer-name">{{ g.group }}</h3>
       <ul class="tags">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
     </div>
     {% endfor %}
   </div>
 </section>
 
-<section class="wrap section">
-  <div class="section-head row">
-    <div>
-      <p class="eyebrow">Where I've worked</p>
-      <h2>Experience</h2>
-    </div>
-    <a class="more" href="{{ '/experience/' | relative_url }}">Full detail →</a>
+<section class="wrap section" id="projects" data-waypoint="Projects">
+  <div class="section-head">
+    <p class="eyebrow"><span class="topic">/projects</span> · {{ site.projects.size }} builds, most with public code</p>
+    <h2>Projects</h2>
   </div>
-  <ol class="timeline">
-    {% for job in site.data.experience %}
-    <li>
-      <div class="tl-when">{{ job.when }}</div>
-      <div class="tl-body">
-        <h3>{{ job.role }} <span class="at">· {{ job.org }}</span></h3>
-        <p class="muted">{{ job.place }}</p>
-        <ul>{% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}</ul>
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
-</section>
-
-<section class="wrap section">
-  <div class="section-head row">
-    <div>
-      <p class="eyebrow">Things I've built</p>
-      <h2>Projects</h2>
-    </div>
+  {% assign all_projects = site.projects | sort: "order" %}
+  {% assign alltags = "" | split: "" %}
+  {% for p in all_projects %}{% for t in p.tags %}{% assign alltags = alltags | push: t %}{% endfor %}{% endfor %}
+  {% assign alltags = alltags | uniq | sort_natural %}
+  <div class="filters" role="group" aria-label="Filter projects by tag" data-filters>
+    <button class="chip is-on" data-tag="">All</button>
+    {% for t in alltags %}<button class="chip" data-tag="{{ t | downcase }}">{{ t }}</button>{% endfor %}
   </div>
-  <div class="grid">
-    {% assign all_projects = site.projects | sort: "order" %}
+  <div class="grid" data-grid>
     {% for project in all_projects %}{% include project-card.html project=project %}{% endfor %}
   </div>
 </section>
 
-<section class="wrap section">
-  <div class="section-head"><p class="eyebrow">Where I studied</p><h2>Education</h2></div>
-  <ol class="timeline">
-    <li>
-      <div class="tl-when">Fall 2026 – now</div>
-      <div class="tl-body">
-        <h3>M.Eng. Robotics <span class="at">· University of Maryland, College Park</span></h3>
-        <p class="muted"><a href="https://www.jntataendowment.org/" target="_blank" rel="noopener">JN Tata Scholar</a></p>
+<section class="wrap section" id="education" data-waypoint="Education">
+  <div class="two-col">
+    <div>
+      <div class="section-head">
+        <p class="eyebrow"><span class="topic">/education</span></p>
+        <h2>Education</h2>
       </div>
-    </li>
-    <li>
-      <div class="tl-when">2017 – 2021</div>
-      <div class="tl-body">
-        <h3>B.Tech. Mechatronics <span class="at">· Manipal Institute of Technology</span></h3>
-        <p class="muted">GPA 8.56 / 10</p>
+      <ol class="timeline">
+        <li>
+          <div class="tl-when">Fall 2026 – now</div>
+          <div class="tl-body">
+            <h3>M.Eng. Robotics <span class="at">· University of Maryland, College Park</span></h3>
+            <p class="muted"><a href="https://www.jntataendowment.org/" target="_blank" rel="noopener">JN Tata Scholar</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="tl-when">2017 – 2021</div>
+          <div class="tl-body">
+            <h3>B.Tech. Mechatronics <span class="at">· Manipal Institute of Technology</span></h3>
+            <p class="muted">GPA 8.56 / 10</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div>
+      <div class="section-head">
+        <p class="eyebrow"><span class="topic">/recognition</span></p>
+        <h2>Recognition</h2>
       </div>
-    </li>
-  </ol>
+      <ul class="awards">
+        <li><span class="aw-when">2026</span><span><a href="https://www.jntataendowment.org/" target="_blank" rel="noopener"><strong>JN Tata Scholar</strong></a>, supporting my M.Eng. in Robotics at the University of Maryland.</span></li>
+        <li><span class="aw-when">OSS</span><span><a href="https://github.com/saiaravind19/gazebo_terrain_generator"><strong>Gazebo terrain generator</strong></a> is listed on the <a href="https://gazebosim.org/docs/latest/projects_using_gazebo/">official Gazebo site</a>.</span></li>
+        <li><span class="aw-when">2020–21</span><span><strong>1st place</strong>, Techfest IIT Bombay Covideate (<a href="https://timesofindia.indiatimes.com/education/news/manipal-students-bag-global-covid-19-challenge-prize/articleshow/77892430.cms">coverage</a>).</span></li>
+        <li><span class="aw-when">2020</span><span><strong>3rd place</strong>, India International Science Festival, Swasth Bharath category.</span></li>
+        <li><span class="aw-when">Paper</span><span>IEEE: <a href="https://ieeexplore.ieee.org/document/9121147">Automatic switching of water motor pump: a new approach</a>.</span></li>
+        <li><span class="aw-when">Paper</span><span>Begell House: <a href="https://www.dl.begellhouse.com/references/0632a9d54950b268,51a4b7060f03db78,175e1f4572f79e03.html">Monitoring physiological data through wearable electronics</a>.</span></li>
+        <li><span class="aw-when">Course</span><span>Udemy: <a href="https://www.udemy.com/course/esp32-a-beginners-guide-to-iot-and-electronics/">ESP32: A Beginner's Guide to IoT &amp; Electronics</a>.</span></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section class="wrap section">
-  <div class="section-head"><p class="eyebrow">Recognition</p><h2>Achievements</h2></div>
-  <ol class="timeline">
-    <li>
-      <div class="tl-when">2026</div>
-      <div class="tl-body">
-        <h3><a href="https://www.jntataendowment.org/" target="_blank" rel="noopener">JN Tata Scholar</a></h3>
-        <p class="muted">Scholarship supporting my M.Eng. in Robotics at the University of Maryland.</p>
-      </div>
-    </li>
-    <li>
-      <div class="tl-when">Open source</div>
-      <div class="tl-body">
-        <h3><a href="https://github.com/saiaravind19/gazebo_terrain_generator">Gazebo terrain generator</a></h3>
-        <p class="muted">Featured on the <a href="https://gazebosim.org/docs/latest/projects_using_gazebo/">official Gazebo website</a> alongside notable community projects.</p>
-      </div>
-    </li>
-    <li>
-      <div class="tl-when">2020 – 21</div>
-      <div class="tl-body">
-        <h3>1st place, Techfest IIT Bombay Covideate</h3>
-      </div>
-    </li>
-    <li>
-      <div class="tl-when">2020</div>
-      <div class="tl-body">
-        <h3>3rd place, IISF, Swasth Bharath category</h3>
-      </div>
-    </li>
-  </ol>
-</section>
-
-<section class="wrap cta">
+<section class="wrap cta" id="contact" data-waypoint="Contact">
   <div class="cta-card">
+    <p class="eyebrow"><span class="topic">/contact</span> · open channel</p>
     <h2>Hiring for a robotics internship, or building something interesting?</h2>
-    <p>I'd like to hear about it. A short note about the problem and the team is plenty.</p>
+    <p>I'm looking for robotics software internships in perception-driven behavior control, multi-robot coordination, motion planning or simulation (ROS2, C++, Python). A short note about the problem and the team is plenty, and I'm happy to do a technical walkthrough of any project above.</p>
     <div class="actions">
       <a class="btn" href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
-      <a class="btn btn-ghost" href="{{ '/contact/' | relative_url }}">Other ways to reach me</a>
+      <a class="btn btn-ghost" href="{{ site.data.profile.linkedin }}">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/{{ site.data.profile.github }}">GitHub ↗</a>
+      <a class="btn btn-ghost" href="{{ site.data.profile.resume | relative_url }}">Resume PDF</a>
     </div>
   </div>
 </section>

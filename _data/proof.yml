@@ -1,0 +1,13 @@
+# Headline numbers shown under the hero as fleet "telemetry".
+- value: 4 yrs
+  label: Multi-robot systems
+  detail: Warehouse fleets, drone swarms, decentralized task allocation
+- value: −60%
+  label: Inter-drone bandwidth
+  detail: LCM over a WiFi mesh · NewSpace
+- value: −86%
+  label: Firmware update time
+  detail: Config manager + OTA firmware module · Unbox
+- value: −50%
+  label: Deployment time
+  detail: Config manager + OTA firmware module · Unbox
