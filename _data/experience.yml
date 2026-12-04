@@ -1,8 +1,10 @@
 # Each job renders on the home page as a "deployment" card.
 # scene: which live simulation sits next to it (auction | swarm | sorting; leave out for none).
 # scene_title / scene_hint: the label and the one-line instruction shown on that simulation.
-# youtube / drive: real footage, shown as extra tabs beside the simulation.
+# youtube / drive: real demo footage, shown under the simulation.
+# url: the company's website (the company name links to it).
 - org: LexxPluss
+  url: https://lexxpluss.com/
   role: Software Engineer, Distributed Systems
   place: Tokyo, Japan
   when: Oct 2025 – Aug 2026
@@ -14,6 +16,7 @@
     - Designed an auction-based task allocation algorithm where robots bid for tasks, removing the central-manager bottleneck and single point of failure.
     - Built a Zenoh pub-sub layer streaming real-time telemetry across the fleet, enabling low-latency decentralized decision-making.
 - org: NewSpace Research and Technologies
+  url: https://www.newspace.co.in/
   role: Robotics Software Engineer
   place: Bangalore, India
   when: Aug 2023 – Oct 2025
@@ -29,6 +32,7 @@
     - Ran field tests and verified simulation behavior against real-world deployment at scale.
     - Integrated an in-house flight dynamics model with JSBSim for Collaborative Combat Aircraft work, shown at AERO India 2025.
 - org: Unbox Robotics
+  url: https://unboxrobotics.com/
   role: Robotics Software Engineer
   place: Pune, India
   when: Jun 2022 – Jul 2023

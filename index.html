@@ -6,7 +6,10 @@ body_class: home
 <section class="hero" id="top" data-waypoint="Start">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="status"><span class="dot" aria-hidden="true"></span>{{ site.data.profile.status }}</p>
+      <div class="status-row">
+        <p class="status"><span class="dot" aria-hidden="true"></span>{{ site.data.profile.status }}</p>
+        <a class="status scholar" href="https://www.jntataendowment.org/" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span>JN Tata Scholar · 2026</a>
+      </div>
       <h1>Multi-robot systems that <span class="hl">sense</span>, <span class="hl">decide</span> and <span class="hl">coordinate</span>.</h1>
       <p class="lede">
         I'm {{ site.data.profile.name }}, a robotics software engineer with four years of experience building multi-robot
@@ -44,7 +47,7 @@ body_class: home
 
 <section class="wrap section" id="experience" data-waypoint="Experience">
   <div class="section-head">
-    <p class="eyebrow"><span class="topic">/experience</span> · warehouse fleets &amp; aerial swarms</p>
+    <p class="eyebrow">Warehouse fleets &amp; aerial swarms</p>
     <h2>Experience</h2>
     <p class="muted">Each role comes with a small live simulation of the problem I worked on, next to real demo footage where I have it. The simulations are interactive.</p>
   </div>
@@ -82,7 +85,7 @@ body_class: home
     <div class="mission-body">
       <p class="mission-meta"><span class="led" aria-hidden="true"></span>{{ job.when }} · {{ job.place }}</p>
       <h3>{{ job.role }}</h3>
-      <p class="mission-org">{{ job.org }}</p>
+      <p class="mission-org">{% if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.org }} <span aria-hidden="true">↗</span></a>{% else %}{{ job.org }}{% endif %}</p>
       <ul class="points">{% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}</ul>
       {% if job.tags %}<ul class="tags">{% for t in job.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
     </div>
@@ -100,7 +103,7 @@ body_class: home
         {%- endif -%}
         {%- if vsrc != "" -%}<div class="cover cover-video">{%- include video.html src=vsrc thumb=vthumb title=e.org -%}</div>{%- endif -%}
         <p class="kicker">{{ e.when }}</p>
-        <h4>{{ e.role }} <span class="at">· {{ e.org }}</span></h4>
+        <h4>{{ e.role }} <span class="at">· {% if e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.org }} ↗</a>{% else %}{{ e.org }}{% endif %}</span></h4>
         <p>{{ e.text }}</p>
         {% if e.drive and e.drive.size > 1 %}<div class="card-actions">{% for d in e.drive offset:1 %}<a class="chip" href="https://drive.google.com/file/d/{{ d }}/view" target="_blank" rel="noopener">Clip {{ forloop.index | plus: 1 }} ↗</a>{% endfor %}</div>{% endif %}
       </article>
@@ -111,7 +114,7 @@ body_class: home
 
 <section class="wrap section" id="skills" data-waypoint="Skills">
   <div class="section-head">
-    <p class="eyebrow"><span class="topic">/stack</span> · what I build with</p>
+    <p class="eyebrow">What I build with</p>
     <h2>Technical skills</h2>
   </div>
   <div class="stack">
@@ -128,7 +131,7 @@ body_class: home
 
 <section class="wrap section" id="projects" data-waypoint="Projects">
   <div class="section-head">
-    <p class="eyebrow"><span class="topic">/projects</span> · {{ site.projects.size }} builds, most with public code</p>
+    <p class="eyebrow">{{ site.projects.size }} builds, most with public code</p>
     <h2>Projects</h2>
   </div>
   {% assign all_projects = site.projects | sort: "order" %}
@@ -148,21 +151,20 @@ body_class: home
   <div class="two-col">
     <div>
       <div class="section-head">
-        <p class="eyebrow"><span class="topic">/education</span></p>
         <h2>Education</h2>
       </div>
       <ol class="timeline">
         <li>
           <div class="tl-when">Fall 2026 – now</div>
           <div class="tl-body">
-            <h3>M.Eng. Robotics <span class="at">· University of Maryland, College Park</span></h3>
-            <p class="muted"><a href="https://www.jntataendowment.org/" target="_blank" rel="noopener">JN Tata Scholar</a></p>
+            <h3>M.Eng. Robotics <span class="at">· <a href="https://umd.edu/" target="_blank" rel="noopener">University of Maryland, College Park</a></span></h3>
+            <p><a class="scholar-badge" href="https://www.jntataendowment.org/" target="_blank" rel="noopener"><span aria-hidden="true">★</span> JN Tata Scholar</a></p>
           </div>
         </li>
         <li>
           <div class="tl-when">2017 – 2021</div>
           <div class="tl-body">
-            <h3>B.Tech. Mechatronics <span class="at">· Manipal Institute of Technology</span></h3>
+            <h3>B.Tech. Mechatronics <span class="at">· <a href="https://www.manipal.edu/mit.html" target="_blank" rel="noopener">Manipal Institute of Technology</a></span></h3>
             <p class="muted">GPA 8.56 / 10</p>
           </div>
         </li>
@@ -170,11 +172,10 @@ body_class: home
     </div>
     <div>
       <div class="section-head">
-        <p class="eyebrow"><span class="topic">/recognition</span></p>
         <h2>Recognition</h2>
       </div>
       <ul class="awards">
-        <li><span class="aw-when">2026</span><span><a href="https://www.jntataendowment.org/" target="_blank" rel="noopener"><strong>JN Tata Scholar</strong></a>, supporting my M.Eng. in Robotics at the University of Maryland.</span></li>
+        <li class="aw-hl"><span class="aw-when">2026</span><span><a href="https://www.jntataendowment.org/" target="_blank" rel="noopener"><strong>★ JN Tata Scholar</strong></a>, supporting my M.Eng. in Robotics at the University of Maryland.</span></li>
         <li><span class="aw-when">OSS</span><span><a href="https://github.com/saiaravind19/gazebo_terrain_generator"><strong>Gazebo terrain generator</strong></a> is listed on the <a href="https://gazebosim.org/docs/latest/projects_using_gazebo/">official Gazebo site</a>.</span></li>
         <li><span class="aw-when">2020–21</span><span><strong>1st place</strong>, Techfest IIT Bombay Covideate (<a href="https://timesofindia.indiatimes.com/education/news/manipal-students-bag-global-covid-19-challenge-prize/articleshow/77892430.cms">coverage</a>).</span></li>
         <li><span class="aw-when">2020</span><span><strong>3rd place</strong>, India International Science Festival, Swasth Bharath category.</span></li>
@@ -188,7 +189,7 @@ body_class: home
 
 <section class="wrap cta" id="contact" data-waypoint="Contact">
   <div class="cta-card">
-    <p class="eyebrow"><span class="topic">/contact</span> · open channel</p>
+    <p class="eyebrow">Get in touch</p>
     <h2>Hiring for a robotics internship, or building something interesting?</h2>
     <p>I'm looking for robotics software internships in perception-driven behavior control, multi-robot coordination, motion planning or simulation (ROS2, C++, Python). A short note about the problem and the team is plenty, and I'm happy to do a technical walkthrough of any project above.</p>
     <div class="actions">
