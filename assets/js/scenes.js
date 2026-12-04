@@ -3,6 +3,7 @@
                            Telemetry flows peer to peer, the way a Zenoh pub-sub mesh does.
      swarm    (NewSpace)   fixed-wings and multicopters share airspace and avoid each other with
                            sampling-based Reciprocal Velocity Obstacles; your cursor is an intruder.
+                           The counter shows conflicts resolved: close calls that ended without contact.
      sorting  (Unbox)      AMRs run a pick / drop / charge state machine on a chute grid, with a
                            predictive battery check before every new job.
    Each scene only runs while it is on screen, and draws one still frame under reduced motion. */
@@ -160,7 +161,7 @@
 
   // ---------- scene: heterogeneous swarm with RVO ----------
   function swarm(api) {
-    var agents = [], fx = [], drops = 0, intr = null, last = null, contours = null;
+    var agents = [], intr = null, last = null, contours = null, resolved = 0, conflict = {};
     var orbits = [{ cx: 150, cy: 115, r: 72, dir: 1 }, { cx: 330, cy: 185, r: 78, dir: -1 }, { cx: 240, cy: 150, r: 118, dir: 1 }];
     orbits.forEach(function (o, i) {
       var a = rnd(0, TAU);
@@ -247,15 +248,17 @@
           if (Math.hypot(a.vx, a.vy) > 6) a.h += wrapAng(Math.atan2(a.vy, a.vx) - a.h) * Math.min(1, dt * 4);
           a.spin += dt * 30;
           if (a.hover > 0) { a.hover -= dt; if (a.hover <= 0) a.wp = null; }
-          else if (a.wp && Math.hypot(a.wp[0] - a.x, a.wp[1] - a.y) < 6) {
-            a.hover = 1;
-            if (Math.random() < .6) { fx.push({ x: a.x, y: a.y, t: 0, c: C.pal[a.id % 6] }); api.stat(++drops); }
-          }
+          else if (a.wp && Math.hypot(a.wp[0] - a.x, a.wp[1] - a.y) < 6) a.hover = 1;
         }
         a.x = clamp(a.x + a.vx * dt, 4, W - 4); a.y = clamp(a.y + a.vy * dt, 4, H - 4);
         a.trail.push(a.x, a.y); if (a.trail.length > (a.fw ? 70 : 30)) a.trail.splice(0, 2);
       });
-      fx.forEach(function (f) { f.t += dt; }); fx = fx.filter(function (f) { return f.t < 1.1; });
+      for (var i = 0; i < agents.length; i++) for (var j = i + 1; j < agents.length; j++) { // count close calls that end safely
+        var a = agents[i], b = agents[j], k = i + '-' + j;
+        var near = Math.hypot(a.x - b.x, a.y - b.y) < 110 && ttc(b.x - a.x, b.y - a.y, a.vx - b.vx, a.vy - b.vy, a.r + b.r + 14) < 1.2;
+        if (conflict[k] && !near) api.stat(++resolved);
+        conflict[k] = near;
+      }
       if (intr) { intr.vx *= Math.pow(.02, dt); intr.vy *= Math.pow(.02, dt); }
     }
     function draw(ctx) {
@@ -295,12 +298,6 @@
         });
         if (intr && Math.hypot(intr.x - a.x, intr.y - a.y) < 120) cone(a, intr.x, intr.y, a.r + intr.r + 8, c);
       });
-      fx.forEach(function (f) { // payload drop: box falls, impact ring
-        var k = f.t / 1.1, s = 4 * (1 - k);
-        ctx.globalAlpha = 1 - k; ctx.fillStyle = C.box; ctx.fillRect(f.x - s, f.y - s + k * 6, s * 2, s * 2);
-        ctx.strokeStyle = f.c; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(f.x, f.y + 6, 4 + k * 22, 0, TAU); ctx.stroke();
-      });
-      ctx.globalAlpha = 1;
       agents.forEach(function (a) {
         var c = C.pal[a.id % 6]; ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.h); ctx.fillStyle = c; ctx.strokeStyle = c;
         if (a.fw) { // fixed-wing silhouette
